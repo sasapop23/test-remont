@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="color-scheme" content="light" />
+  <title>(тест)</title>
+  <meta name="description" content="Ремонтная компания «(тест)»: расчёт стоимости, онлайн-запись на замер, галерея выполненных работ." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=bugs1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="header" id="top">
+    <div class="topbar">
+      <div class="wrap topbar__inner">
+        <span>Москва и ближайшее Подмосковье</span>
+        <span>Договор, смета, акты скрытых работ</span>
+        <span>Пн–Сб 9:00–20:00</span>
+      </div>
+    </div>
+    <div class="wrap header__inner">
+      <a class="logo" href="#top" aria-label="(тест) — на главную">
+        <span class="logo__mark" aria-hidden="true">Т</span>
+        <span>
+          <strong>(тест)</strong>
+          <small>ремонтно-строительная компания</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <a href="#about">О компании</a>
+        <a href="#services">Услуги</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#gallery">Работы</a>
+        <a href="#booking">Запись</a>
+        <a class="nav__phone" href="tel:+74953081740">+7 (495) 308-17-40</a>
+        <a class="btn nav__cta" href="#booking">Записаться на замер</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+74953081740">+7 (495) 308-17-40</a>
+        <button class="btn btn--small" type="button" data-open-calc>Расчёт</button>
+        <a class="btn btn--small" href="#booking">Замер</a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="calc-launch">
+    <div class="wrap calc-launch__inner">
+      <p>Предварительный расчёт стоимости за минуту</p>
+      <button class="btn" type="button" data-open-calc>Открыть калькулятор</button>
+    </div>
+  </div>
+
+  <div class="curtain" id="calc-curtain" aria-hidden="true" inert>
+    <button class="curtain__backdrop" type="button" data-close-calc aria-label="Закрыть калькулятор"></button>
+    <div class="curtain__panel" role="dialog" aria-modal="true" aria-labelledby="calc-title" tabindex="-1">
+      <div class="curtain__bar">
+        <p>Калькулятор</p>
+        <button class="btn btn--small curtain__close" type="button" data-close-calc>Закрыть</button>
+      </div>
+      <section class="section section--steel" id="calc">
+        <div class="wrap calc">
+          <div class="section__head">
+            <p class="kicker">04 / Расчёт</p>
+            <h2 id="calc-title">Калькулятор стоимости</h2>
+            <p>Это предварительный расчёт для ориентира. После замера сумма может измениться, если найдутся скрытые работы.</p>
+          </div>
+
+          <form class="calc__form" id="calc-form">
+            <label>
+              Тип ремонта
+              <select id="calc-type">
+                <option value="8500">Косметический</option>
+                <option value="16500" selected>Капитальный</option>
+                <option value="15000">Кухня</option>
+                <option value="22000">Санузел</option>
+              </select>
+            </label>
+            <label>
+              Площадь, м²
+              <input type="number" id="calc-area" min="8" max="250" step="1" value="48" />
+            </label>
+            <label>
+              Материалы
+              <select id="calc-materials">
+                <option value="0">Закупает заказчик</option>
+                <option value="0.35" selected>Закупаем мы</option>
+              </select>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="calc-design" />
+              <span>Нужен дизайн-проект, +1&nbsp;200&nbsp;₽/м²</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="calc-urgent" />
+              <span>Нужен срочный выход бригады, +25&nbsp;000&nbsp;₽</span>
+            </label>
+
+            <div class="calc__result" aria-live="polite">
+              <p>Ориентир по работам</p>
+              <strong id="calc-total">1&nbsp;069&nbsp;200&nbsp;₽</strong>
+              <span id="calc-note">Капитальный ремонт, 48 м², материалы компании.</span>
+              <dl class="calc__lines">
+                <div><dt>Работы</dt><dd id="calc-work">792&nbsp;000&nbsp;₽</dd></div>
+                <div><dt>Материалы</dt><dd id="calc-mat">277&nbsp;200&nbsp;₽</dd></div>
+                <div><dt>Дополнительно</dt><dd id="calc-extra">0&nbsp;₽</dd></div>
+              </dl>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero">
+      <img class="hero__bg" src="img/hero.jpg" alt="Прораб сверяет план квартиры перед началом ремонта" width="1200" height="800" />
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="wrap hero__copy">
+        <p class="kicker">Москва · ремонт и отделка с 2013 года</p>
+        <h1>Ремонт квартир.<br />Смета, договор, сроки.</h1>
+        <p class="hero__lead">
+          Сначала замер и понятный расчёт, потом договор. Делаем косметику, капитальный ремонт,
+          кухни и санузлы. Свою бригаду не меняем посреди объекта.
+        </p>
+        <div class="hero__cta">
+          <a class="btn" href="#booking">Записаться на замер</a>
+          <a class="hero__link" href="#calc">Посчитать стоимость</a>
+        </div>
+        <ul class="hero__facts">
+          <li><strong>Замер</strong><span>бесплатно по Москве</span></li>
+          <li><strong>Смета</strong><span>в день осмотра</span></li>
+          <li><strong>Гарантия</strong><span>2 года на работы</span></li>
+          <li><strong>Бригада</strong><span>своя, без субподряда</span></li>
+        </ul>
+        <p class="hero__meta">ИНН 7705123486 · работаем по договору подряда · оплата поэтапно</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about">
+        <div class="about__copy">
+          <p class="kicker">01 / Компания</p>
+          <h2>О компании</h2>
+          <p>
+            «(тест)» — небольшая ремонтная компания. Берём квартиры и небольшие коммерческие помещения.
+            На объекте всегда один прораб, с которым можно говорить напрямую, без цепочки менеджеров.
+          </p>
+          <p>
+            Смету пишем после замера, а не «от» в рекламе. Если по ходу вскрывается скрытая работа,
+            сначала показываем её заказчику и только потом продолжаем.
+          </p>
+          <ul class="about__list">
+            <li>Договор с фиксированной сметой и графиком работ</li>
+            <li>Фотоотчёт прораба 2–3 раза в неделю</li>
+            <li>Акты на скрытые работы до закрытия стен</li>
+            <li>Закупка материалов по согласованному списку</li>
+          </ul>
+          <dl class="about__stats">
+            <div>
+              <dt>186</dt>
+              <dd>квартир сдано с 2013 года</dd>
+            </div>
+            <div>
+              <dt>14</dt>
+              <dd>человек в постоянной бригаде</dd>
+            </div>
+            <div>
+              <dt>2 года</dt>
+              <dd>гарантия на выполненные работы</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="about__photo">
+          <img src="img/about.jpg" alt="Рабочие на строительной площадке во время ремонта" width="1200" height="800" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--steel" id="services">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="kicker">02 / Услуги</p>
+          <h2>Что делаем</h2>
+          <p>Ниже базовые направления. Точную сумму считаем после замера: она зависит от состояния стен, инженерии и выбранных материалов.</p>
+        </div>
+        <div class="services">
+          <article>
+            <h3>Косметический ремонт</h3>
+            <p>Обновление отделки без полной замены инженерии. Подходит, если квартира жилая и нужно привести её в порядок за короткий срок.</p>
+            <ul>
+              <li>снятие старых обоев и покрытий</li>
+              <li>шпаклёвка и покраска стен</li>
+              <li>замена пола и плинтусов</li>
+              <li>срок обычно 3–5 недель</li>
+            </ul>
+            <p class="services__price">от 8 500 ₽/м²</p>
+          </article>
+          <article>
+            <h3>Капитальный ремонт</h3>
+            <p>Демонтаж, выравнивание, электрика, сантехника и чистовая отделка. Работаем по этапам и закрываем каждый актом.</p>
+            <ul>
+              <li>демонтаж до основания</li>
+              <li>новая электрика и сантехника</li>
+              <li>стяжка, штукатурка, чистовая</li>
+              <li>срок обычно 8–14 недель</li>
+            </ul>
+            <p class="services__price">от 16 500 ₽/м²</p>
+          </article>
+          <article>
+            <h3>Кухня и санузел</h3>
+            <p>Плитка, гидроизоляция, разводка, установка сантехники. Можно заказать отдельно, если остальные комнаты трогать не нужно.</p>
+            <ul>
+              <li>гидроизоляция мокрых зон</li>
+              <li>разводка воды и канализации</li>
+              <li>укладка плитки и затирка</li>
+              <li>установка сантехники и мебели</li>
+            </ul>
+            <p class="services__price">от 15 000 ₽/м²</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="kicker">03 / Порядок работ</p>
+          <h2>Как идёт ремонт</h2>
+          <p>Пять шагов от заявки до сдачи. Если объект простой, часть сроков короче. Если нужна перепланировка, сначала согласуем ограничения дома.</p>
+        </div>
+        <ol class="process">
+          <li>
+            <span>01</span>
+            <div>
+              <h3>Заявка и замер</h3>
+              <p>Прораб приезжает, снимает размеры, смотрит стены, стояки и электрику. Замер по Москве бесплатный.</p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3>Смета и договор</h3>
+              <p>В тот же или на следующий день отдаём смету. В договоре фиксируем состав работ, сроки и порядок оплаты.</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3>Черновые работы</h3>
+              <p>Демонтаж, инженерия, стяжка, штукатурка. Скрытые работы закрываем только после фото и акта.</p>
+            </div>
+          </li>
+          <li>
+            <span>04</span>
+            <div>
+              <h3>Чистовая отделка</h3>
+              <p>Плитка, пол, покраска, двери, сантехника. На этом этапе уже видно итоговый вид квартиры.</p>
+            </div>
+          </li>
+          <li>
+            <span>05</span>
+            <div>
+              <h3>Сдача объекта</h3>
+              <p>Проходим квартиру вместе с заказчиком, устраняем замечания и передаём гарантийный лист.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--steel" id="calc-page">
+      <div class="wrap calc-page">
+        <div class="section__head">
+          <p class="kicker">04 / Расчёт</p>
+          <h2>Калькулятор стоимости</h2>
+          <p>Это предварительный расчёт для ориентира. После замера сумма может измениться, если найдутся скрытые работы.</p>
+        </div>
+        <button class="btn" type="button" data-open-calc>Открыть калькулятор</button>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="kicker">05 / Объекты</p>
+          <h2>Наши работы</h2>
+          <p>Несколько объектов последних лет. Нажмите на фото, чтобы открыть крупнее.</p>
+        </div>
+        <div class="gallery">
+          <button class="gallery__item" type="button" data-full="img/work-living.jpg" data-caption="Гостиная, капитальный ремонт, 54 м²">
+            <img src="img/work-living.jpg" alt="Гостиная после капитального ремонта" width="1200" height="900" />
+            <span>Гостиная · 54 м² · Хамовники · 2025</span>
+          </button>
+          <button class="gallery__item" type="button" data-full="img/work-kitchen.jpg" data-caption="Кухня, замена отделки и фартука">
+            <img src="img/work-kitchen.jpg" alt="Кухня после ремонта" width="900" height="1200" />
+            <span>Кухня · Сокол · 2025</span>
+          </button>
+          <button class="gallery__item" type="button" data-full="img/work-bath.jpg" data-caption="Санузел, плитка и новая сантехника">
+            <img src="img/work-bath.jpg" alt="Санузел после ремонта" width="900" height="1200" />
+            <span>Санузел · Марьино · 2024</span>
+          </button>
+          <button class="gallery__item" type="button" data-full="img/work-bedroom.jpg" data-caption="Спальня, чистовая отделка">
+            <img src="img/work-bedroom.jpg" alt="Спальня после ремонта" width="1200" height="900" />
+            <span>Спальня · Пресня · 2025</span>
+          </button>
+          <button class="gallery__item" type="button" data-full="img/work-hall.jpg" data-caption="Кухня-гостиная в новостройке">
+            <img src="img/work-hall.jpg" alt="Кухня-гостиная после ремонта в новостройке" width="1200" height="800" />
+            <span>Кухня-гостиная · новостройка · 2026</span>
+          </button>
+          <button class="gallery__item" type="button" data-full="img/work-tile.jpg" data-caption="Прихожая, пол и стены после выравнивания">
+            <img src="img/work-tile.jpg" alt="Прихожая после ремонта" width="900" height="1200" />
+            <span>Прихожая · ЮЗАО · 2024</span>
+          </button>
+          <button class="gallery__item gallery__item--wide" type="button" data-full="img/work-paint.jpg" data-caption="Покраска стен, косметический ремонт">
+            <img src="img/work-paint.jpg" alt="Покраска стены во время косметического ремонта" width="1200" height="800" />
+            <span>Покраска стен · косметика · 2026</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--steel" id="faq">
+      <div class="wrap faq">
+        <div class="section__head">
+          <p class="kicker">06 / Вопросы</p>
+          <h2>Перед замером часто спрашивают</h2>
+        </div>
+        <div class="faq__list">
+          <details open>
+            <summary>Сколько длится замер?</summary>
+            <p>Обычно 40–60 минут. Прораб смотрит геометрию, стояки, щиток и текущее состояние отделки.</p>
+          </details>
+          <details>
+            <summary>Можно ли жить в квартире во время ремонта?</summary>
+            <p>При косметике иногда да, если работы идут по комнатам. При капитальном ремонте лучше съехать: пыль, шум и отключения воды это не позволяют.</p>
+          </details>
+          <details>
+            <summary>Кто закупает материалы?</summary>
+            <p>Можно закупать самим или поручить нам. Во втором случае список и чеки согласуем заранее.</p>
+          </details>
+          <details>
+            <summary>Что входит в гарантию?</summary>
+            <p>2 года на выполненные работы. Если после сдачи проявляется дефект нашей работы, приезжаем и устраняем.</p>
+          </details>
+          <details>
+            <summary>Как проходит оплата?</summary>
+            <p>Поэтапно: аванс на старт, затем закрытые этапы. Каждый этап принимается по факту выполненных работ.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="wrap booking">
+        <div>
+          <p class="kicker">07 / Заявка</p>
+          <h2>Онлайн-запись на замер</h2>
+          <p>Оставьте контакты и удобный день. Прораб перезвонит, уточнит адрес и подтвердит время. Замер по Москве бесплатный.</p>
+          <ul class="about__list">
+            <li>перезвон в рабочее время в течение дня</li>
+            <li>на замер лучше иметь план БТИ или обмер</li>
+            <li>смету отдаём после осмотра, не по телефону</li>
+          </ul>
+          <p class="booking__phone"><a href="tel:+74953081740">+7 (495) 308-17-40</a></p>
+          <p class="booking__hours">Пн–Сб: 9:00–20:00<br />Пятницкая ул., 18, м. Новокузнецкая</p>
+        </div>
+
+        <form class="form" id="booking-form" action="#booking" novalidate>
+          <label class="hp" aria-hidden="true" inert>
+            Компания
+            <input type="text" name="company" tabindex="-1" autocomplete="off" maxlength="80" />
+          </label>
+          <label>
+            Имя
+            <input type="text" name="name" autocomplete="name" required maxlength="80" placeholder="Как к вам обращаться" />
+          </label>
+          <label>
+            Телефон
+            <input type="tel" name="phone" autocomplete="tel" required maxlength="20" inputmode="tel" placeholder="+7 (___) ___-__-__" />
+          </label>
+          <label>
+            Что нужно сделать
+            <select name="service" required>
+              <option value="">Выберите работу</option>
+              <option>Косметический ремонт</option>
+              <option>Капитальный ремонт</option>
+              <option>Кухня</option>
+              <option>Санузел</option>
+              <option>Замер и расчёт</option>
+            </select>
+          </label>
+          <label>
+            Удобная дата
+            <input type="date" name="date" />
+          </label>
+          <label class="form__full">
+            Адрес или район
+            <input type="text" name="address" maxlength="120" placeholder="Например: Хамовники, 2-комнатная" />
+          </label>
+          <label class="form__full">
+            Комментарий
+            <textarea name="comment" rows="3" maxlength="500" placeholder="Площадь, дом, есть ли дизайн-проект"></textarea>
+          </label>
+          <label class="check form__full">
+            <input type="checkbox" name="consent" required />
+            <span>Согласен на обработку персональных данных для связи по заявке</span>
+          </label>
+          <button class="btn form__full" type="submit">Отправить заявку</button>
+          <p class="form__status" id="form-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--steel" id="contacts">
+      <div class="wrap contacts">
+        <div>
+          <p class="kicker">08 / Связь</p>
+          <h2>Контакты</h2>
+          <p>Москва, Пятницкая ул., 18</p>
+          <p>м. Новокузнецкая, 6 минут пешком</p>
+          <p><a href="tel:+74953081740">+7 (495) 308-17-40</a></p>
+          <p><a href="mailto:zakaz@test-remont.ru">zakaz@test-remont.ru</a></p>
+        </div>
+        <div>
+          <p><strong>Часы работы</strong><br />Пн–Сб: 9:00–20:00<br />Замер по предварительной записи</p>
+          <p><strong>Документы</strong><br />Договор подряда, смета, акты, гарантийный лист</p>
+          <p><strong>Реквизиты</strong><br />ООО «(тест)» · ИНН 7705123486</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© 2026 «(тест)». Демонстрационный сайт для портфолио.</p>
+      <p>Расчёт на сайте предварительный и не является офертой.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="btn btn--small lightbox__close" type="button" aria-label="Закрыть фото">Закрыть</button>
+    <img id="lightbox-img" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="js/main.js?v=bugs1" defer></script>
+</body>
+</html>
